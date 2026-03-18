@@ -36,27 +36,7 @@ public class BorrowController {
         return "redirect:/borrow";
     }
 
-/*
 
-    @GetMapping("/edit/{id}")
-    public ModelAndView editPage(@PathVariable(name = "id") String id) {
-        BookDto book = service.get(id);
-        ModelAndView mav = new ModelAndView("book-edit");
-        mav.addObject("book", book);
-        return mav;
-    }
-
-    @PostMapping("/edit/{id}")
-    public String update(@PathVariable(name = "id") String id, @ModelAttribute BookUpdateDto dto) {
-        service.update(id, dto);
-        return "redirect:/book";
-    }
-
-    @GetMapping("/delete/{id}")
-    public String delete(@PathVariable(name = "id") String id) {
-        service.delete(id);
-        return "redirect:/book";
-    }*/
 
 
 }
