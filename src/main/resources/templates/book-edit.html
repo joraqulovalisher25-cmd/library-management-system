@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tahrirlash</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<h2>Muallifni tahrirlash</h2>
+<form th:action="@{/book/edit/{id}(id=*{id})}" th:object="${book}" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Kitob nomi:</label>
+        <input type="text" name="name" th:value="${book.name}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Muallifi:</label>
+        <input type="text" name="author" th:value="${book.author}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tasnifi:</label>
+        <input type="text" name="description" th:value="${book.description}" class="form-control" required>
+    </div>
+
+
+
+    <div class="mb-3">
+        <label class="form-label">Sahifa soni:</label>
+        <input type="number" name="page" th:value="${book.page}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Yili:</label>
+        <input type="number" name="publishYear" th:value="${book.publishYear   }" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Yangilash</button>
+    <a th:href="@{/book}" class="btn btn-secondary">Bekor qilish</a>
+</form>
+</body>
+</html>

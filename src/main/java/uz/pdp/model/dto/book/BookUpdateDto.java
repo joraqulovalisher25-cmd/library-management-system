@@ -1,0 +1,23 @@
+package uz.pdp.model.dto.book;
+
+
+import lombok.*;
+import uz.pdp.model.Author;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class BookUpdateDto {
+
+
+    private String name;
+    private String author;
+    private String description;
+    private Integer page;
+    private Integer publishYear;
+}
+
+
+

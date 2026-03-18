@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kitoblar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="container mt-5">
+<div th:replace="~{fragments/navbar :: main-nav('borrow')}"></div>
+<h2>Ijarachilar ro'yxati</h2>
+<a href="/borrow/add" class="btn btn-primary mb-3">Yangi ijarachi qo'shish</a>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Ijarachi nomi</th>
+        <th>Ijarachini telefon raqami</th>
+        <th>Olingan sana</th>
+        <th>Qaytariladigan sana</th>
+        <th>Kitob nomi</th>
+    </tr>
+    </thead>
+    <tbody>
+    <th:block th:each="borrow, stat : ${borrows}" th:object="${borrow}">
+        <tr>
+            <td th:text="${stat.count}"></td>
+            <td> th:src="*{readerName}"></td>
+            <td th:text="*{readerPhone}"></td>
+            <td th:text="*{borrowDate}"></td>
+            <td th:text="*{returnDate}"></td>
+            <td th:text="*{book}"></td>
+            <td>
+                <a th:href="@{/borrow/edit/{id}(id=*{id})}" class="btn btn-warning btn-sm">Tahrirlash</a>
+                <a th:href="@{/borrow/delete/{id}(id=*{id})}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')">O'chirish</a>
+            </td>
+        </tr>
+    </th:block>
+
+    </tbody>
+</table>
+</body>
+</html>
